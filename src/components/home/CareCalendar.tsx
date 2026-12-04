@@ -23,8 +23,17 @@ const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 // Miniatures of the cells they name. "Report due" is last and is listed only
 // while the request is open, like its cell.
 const key = [
-  { kind: 'dose', label: 'Dose', swatch: 'bg-schedule' },
-  { kind: 'planned', label: 'Planned dose', swatch: 'bg-transparent inset-ring inset-ring-schedule' },
+  {
+    kind: 'dose',
+    label: 'Dose',
+    swatch: "bg-schedule text-raised after:text-[7px] after:leading-none after:content-['#']",
+  },
+  {
+    kind: 'planned',
+    label: 'Planned dose',
+    swatch:
+      "bg-transparent inset-ring inset-ring-schedule text-schedule after:text-[7px] after:leading-none after:content-['#']",
+  },
   {
     kind: 'test',
     label: 'Blood or immune test',
@@ -35,7 +44,12 @@ const key = [
     label: 'Scan',
     swatch: 'after:size-1.5 after:rounded-full after:inset-ring after:inset-ring-schedule',
   },
-  { kind: 'review', label: 'Case review', swatch: 'bg-transparent inset-ring inset-ring-ink' },
+  {
+    kind: 'review',
+    label: 'Case review',
+    swatch:
+      'bg-transparent inset-ring inset-ring-schedule after:size-1.5 after:rotate-45 after:rounded-[1px] after:bg-schedule',
+  },
   { kind: 'due', label: 'Report due', swatch: 'bg-urgent' },
 ];
 
@@ -55,7 +69,7 @@ const doses = {
   planned: 'bg-transparent inset-ring inset-ring-schedule',
 };
 const frames = {
-  review: 'bg-transparent inset-ring inset-ring-ink',
+  review: 'bg-transparent inset-ring inset-ring-schedule',
   // The one filled orange day. It is also the way into the request.
   due: 'bg-urgent text-urgent-ink',
 };
@@ -67,6 +81,8 @@ const marks = {
 
 type CellState = {
   dose?: keyof typeof doses;
+  /** A blood or immune draw on a dose day, shown as a corner dot. */
+  doseTest?: boolean;
   frame?: keyof typeof frames;
   mark?: keyof typeof marks;
 };
@@ -80,8 +96,10 @@ function fadeDelay(day: CalendarDay): number {
 
 /** The requested scan's dot is orange only while the request is open. */
 function cellState(day: CalendarDay, requestOpen: boolean): CellState {
-  // A dose square wins over anything drawn inside the cell.
-  if (day.dose) return { dose: day.dose.planned ? 'planned' : 'given' };
+  // A dose square keeps its number in the middle; a draw that day moves to the corner.
+  if (day.dose) {
+    return { dose: day.dose.planned ? 'planned' : 'given', doseTest: day.blood || day.immune };
+  }
   return {
     frame: day.review ? 'review' : day.reportDue ? 'due' : undefined,
     mark: day.scan
@@ -307,9 +325,16 @@ export function CareCalendar() {
               onFocus: () => choose(index),
             };
             const inside = day.dose ? (
-              day.dose.number
+              <>
+                {day.dose.number}
+                {state.doseTest && (
+                  <span className="absolute top-[12%] right-[12%] aspect-square w-[15%] rounded-full bg-current" />
+                )}
+              </>
             ) : state.mark ? (
               <span className={cn('aspect-square w-[37.5%] rounded-full', marks[state.mark])} />
+            ) : state.frame === 'review' ? (
+              <span className="aspect-square w-[37.5%] rotate-45 rounded-[2px] bg-schedule" />
             ) : null;
 
             // The due day is only here while the request is open, and it

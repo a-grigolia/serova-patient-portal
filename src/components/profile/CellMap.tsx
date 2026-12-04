@@ -177,8 +177,7 @@ export function CellMap() {
       <p className="max-w-[72ch] text-small text-pretty text-ink-muted">
         Gray dots are the cells from the other samples, so every map has the same layout. D is an
         enriched sample: cells were selected for being CD45-negative before measuring, so its mix
-        can&rsquo;t be compared with the other three. Counts are cells in these samples, not shares of
-        your tumor.
+        can&rsquo;t be compared with the other three. Counts are the total number of cells in these samples.
       </p>
 
       <div className="border-t border-rule pt-4">

@@ -68,6 +68,10 @@ export function BloodExplorer({ text, more }: { text: ReactNode; more: ReactNode
 
       <div className={card({ size: 'roomy', bleed: true }, 'flex flex-col gap-6 *:min-w-0')}>
         <BloodChart active={active} onActive={setActive} />
+        <p className="text-small text-ink-muted">
+          *The test can&rsquo;t count tumor DNA below {limit} {unit}, so those results show as
+          &lt;{limit}. There may still be a small amount.
+        </p>
         {more}
       </div>
     </>

@@ -215,7 +215,7 @@ export function BloodChart({ active, onActive }: BloodChartProps) {
           ))}
 
           <text className="text-small fill-blood" x={margin.left} y={y(limit) - 6}>
-            Detection limit
+            Detection limit*
           </text>
 
           {months.map((time) => (

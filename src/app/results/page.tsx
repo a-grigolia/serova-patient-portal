@@ -14,7 +14,7 @@ export default function ResultsPage() {
       title="Your results"
       intro={{
         lead: `Your monitoring tests up to ${formatDay(latest.date)}.`,
-        rest: "Your team reads them together with your scans and your treating team's assessment. On their own, they can't show how the cancer is responding.",
+        rest: "Your care team reads them together with your scans and your treating team's assessment. On their own, they can't show how the cancer is responding.",
       }}
     >
       <BloodPanel />

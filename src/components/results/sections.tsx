@@ -117,7 +117,6 @@ export function ImmunePanel() {
             Each chart counts the T cells that responded to one target, per million blood cells,
             over {timepoints.length} tests from {formatDay(timepoints[0]!)} to{' '}
             {formatDay(latestDay)}. A bigger number is a stronger measured response to that target.
-            It isn&rsquo;t proof the cancer is clearing.
           </p>
         </div>
 
